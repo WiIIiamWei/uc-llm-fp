@@ -71,8 +71,7 @@ uc-llm-fp/
 │   ├── api-client.js             # 4-protocol client + Auto CORS fallback
 │   └── detector.js               # Cloud + Data-Field fingerprint engine
 ├── data/
-│   ├── model-bank.json           # 85-model reference parameters & A-GCT clouds
-│   └── demo-samples.json         # Real sampled sequences for instant offline demo
+│   └── model-bank.json           # 85-model reference parameters & A-GCT clouds
 ├── worker/
 │   └── cors-proxy-worker.js      # Deployable Cloudflare Worker CORS relay
 └── local-proxy/

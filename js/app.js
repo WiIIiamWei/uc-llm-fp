@@ -8,7 +8,6 @@ import {
 } from "./api-client.js";
 
 let MODEL_BANK = null;
-let DEMO_SAMPLES = null;
 let activeAbort = null;
 let currentMode = "api"; // "api" | "manual"
 let selectedPresetId = "deepseek";
@@ -76,11 +75,7 @@ const I18N = {
     thClouds: "高斯云变换偏好中心",
     emptyTitle: "支持一键在线核验任意大模型 API 接口",
     emptyDesc:
-      "在左侧选择服务商预设（或填入自定义中转 Base URL）、输入 API Key 后点击 <b>开始一键指纹识别</b>；也可以无需 API Key，直接点击下方真实采样示例体验：",
-    demoAstra: "体验真实样本：GPT 6.3 Astra",
-    demoDeepSeek: "体验真实样本：DeepSeek V4 Pro",
-    demoGlm: "体验真实样本：GLM 5.3",
-    demoStep: "体验真实样本：Step 5 Preview",
+      "在左侧选择服务商预设或填写自定义 Base URL，输入 API Key 后点击 <b>开始一键指纹识别</b>；也可切换至「手动粘贴序列」粘贴模型回复进行识别。",
     errInsufficientTitle: "有效整数数量不足",
     errInsufficientMsg: "请至少粘贴一段包含 60 个以上 1–355 整数的回复。建议粘贴 3 轮独立回复以获得最佳识别精度。",
     errNoBaseTitle: "缺少接口地址 (Base URL)",
@@ -105,7 +100,6 @@ const I18N = {
       "<b>本地一行命令启动转发：</b>在终端运行 <code>node local-proxy/cors-proxy.mjs</code>，将代理地址设为 <code>http://127.0.0.1:8787</code>。",
     corsWay3:
       "<b>零代理终端 cURL + 手动粘贴：</b>在终端运行下方自动生成的命令（建议运行 3 次），将返回的数字粘贴到左侧「手动粘贴序列」标签页即可识别：",
-    modeDemo: "内置真实采样样本演示",
     modeManual: (k) => `手动粘贴序列识别（共 ${k} 轮）`,
     modeDirect: (m) => `浏览器直连采样 · 标称 "${m}"`,
     modeProxyAuto: (m) => `CORS 自动回退代理采样 · 标称 "${m}"`,
@@ -190,11 +184,7 @@ const I18N = {
     thClouds: "A-GCT Cloud Centers",
     emptyTitle: "Ready to Verify Any LLM Endpoint",
     emptyDesc:
-      "Select a provider preset on the left, enter your API key, and click <b>Run 1-Click Fingerprint Detection</b> — or try an instant real-sample demo below with zero API calls:",
-    demoAstra: "Try Real Sample: GPT 6.3 Astra",
-    demoDeepSeek: "Try Real Sample: DeepSeek V4 Pro",
-    demoGlm: "Try Real Sample: GLM 5.3",
-    demoStep: "Try Real Sample: Step 5 Preview",
+      "Select a provider preset or enter a custom Base URL on the left, enter your API key, and click <b>Run 1-Click Fingerprint Detection</b> — or switch to <b>Manual Paste</b> to analyze pasted integer replies.",
     errInsufficientTitle: "Insufficient Valid Integers",
     errInsufficientMsg: "Please paste at least one sequence containing 60 or more integers in [1, 355]. Three independent rounds are recommended.",
     errNoBaseTitle: "Missing Base URL",
@@ -219,7 +209,6 @@ const I18N = {
       "<b>Local 1-Line Relay:</b> Run <code>node local-proxy/cors-proxy.mjs</code> locally and set Proxy URL to <code>http://127.0.0.1:8787</code>.",
     corsWay3:
       "<b>Zero-Proxy Terminal cURL + Paste:</b> Run the ready-made command below in your terminal (3 times) and paste the replies into the <b>Manual Paste</b> tab:",
-    modeDemo: "Instant Real Sample Demo",
     modeManual: (k) => `Manual Paste (${k} Round${k > 1 ? "s" : ""})`,
     modeDirect: (m) => `Direct Browser Fetch · Claimed "${m}"`,
     modeProxyAuto: (m) => `Auto-Fallback CORS Proxy · Claimed "${m}"`,
@@ -373,13 +362,7 @@ function renderEmptyState() {
   els.rightColumn.innerHTML = `
     <div class="card empty-placeholder">
       <h3>${escapeHtml(L.emptyTitle)}</h3>
-      <p style="font-size:0.86rem;max-width:540px;margin:0.35rem auto 0;">${L.emptyDesc}</p>
-      <div class="demo-pills">
-        <button type="button" class="btn-ghost" data-demo="gpt_6_3_astra">${escapeHtml(L.demoAstra)}</button>
-        <button type="button" class="btn-ghost" data-demo="deepseek_v4_pro">${escapeHtml(L.demoDeepSeek)}</button>
-        <button type="button" class="btn-ghost" data-demo="glm_5_3">${escapeHtml(L.demoGlm)}</button>
-        <button type="button" class="btn-ghost" data-demo="step_5_preview">${escapeHtml(L.demoStep)}</button>
-      </div>
+      <p style="font-size:0.86rem;max-width:520px;margin:0.4rem auto 0;">${L.emptyDesc}</p>
     </div>
   `;
 }
@@ -470,31 +453,6 @@ function bindEvents() {
   els.refModal.addEventListener("click", (e) => {
     if (e.target === els.refModal) els.refModal.style.display = "none";
   });
-
-  document.addEventListener("click", async (e) => {
-    const btn = e.target.closest("[data-demo]");
-    if (!btn) return;
-    await runDemoSample(btn.dataset.demo);
-  });
-}
-
-async function runDemoSample(key) {
-  if (!MODEL_BANK) return;
-  if (!DEMO_SAMPLES) {
-    const r = await fetch("./data/demo-samples.json");
-    DEMO_SAMPLES = await r.json();
-  }
-  const seqs = DEMO_SAMPLES[key];
-  if (!seqs) return;
-  switchMode("manual");
-  els.manualSeq1.value = seqs[0].join(", ");
-  els.manualSeq2.value = seqs[1].join(", ");
-  els.manualSeq3.value = seqs[2].join(", ");
-  const result = detectModelFromSequences(seqs, MODEL_BANK);
-  const meta = { kind: "demo" };
-  lastResultCache = { result, meta };
-  renderResult(result, meta);
-  scrollToResultsOnMobile();
 }
 
 function runManualDetection() {
@@ -743,7 +701,6 @@ function buildHistogramSvg(bins71, concepts) {
 function formatModeLabel(meta) {
   const L = t();
   if (!meta) return "";
-  if (meta.kind === "demo") return L.modeDemo;
   if (meta.kind === "manual") return L.modeManual(meta.k || 1);
   if (meta.kind === "proxy_fallback") return L.modeProxyAuto(meta.model || "");
   if (meta.kind === "proxy") return L.modeProxy(meta.model || "");

@@ -553,13 +553,6 @@ details.cors-box summary {
   color: var(--ink);
 }
 
-.demo-pills {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-top: 1rem;
-}
 
 /* Reference Modal */
 .modal-backdrop {
@@ -687,9 +680,6 @@ details.cors-box summary {
     padding: 1.5rem 0.85rem;
   }
 
-  .demo-pills .btn-ghost {
-    width: 100%;
-  }
 
   .modal-backdrop {
     padding: 0.6rem;
