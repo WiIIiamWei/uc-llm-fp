@@ -19,13 +19,13 @@ const I18N = {
   zh: {
     pageTitle: "UC-LLM-FP · 大语言模型数值分布指纹与 API 身份核验",
     langToggle: "English",
-    loadingBank: "正在加载 83 模型参考指纹库…",
+    loadingBank: "正在加载模型参考指纹库…",
     bankReady: (m, f) => `已就绪 · 收录 ${m} 个参考模型（覆盖 ${f} 大模型家族）`,
     bankFail: "加载模型指纹库失败",
     heroTitle: "UC-LLM-FP · 大语言模型数值指纹核验",
-    heroDesc:
-      "通过让模型直接生成无语义的 <code>[1, 355]</code> 整数序列，比对 83 个参考模型的数值偏好分布——融合自适应高斯云变换、正态云雾化与数据场开放集检测，识别 API 背后的真实模型。",
-    openRefBtn: "浏览 83 个参考模型",
+    heroDesc: (m) =>
+      `通过让模型直接生成无语义的 <code>[1, 355]</code> 整数序列，比对 ${m} 个参考模型的数值偏好分布——融合自适应高斯云变换、正态云雾化与数据场开放集检测，识别 API 背后的真实模型。`,
+    openRefBtn: (m) => `浏览 ${m} 个参考模型`,
     tabApi: "一键请求 API 检测",
     tabManual: "手动粘贴序列（免跨域）",
     lblPresets: "快捷接口预设",
@@ -68,7 +68,7 @@ const I18N = {
     phSeq2: "粘贴新建独立对话的第 2 轮整数回复...",
     phSeq3: "粘贴新建独立对话的第 3 轮整数回复...",
     runManualBtn: "解析并识别粘贴的序列",
-    modalTitle: "参考库已收录的 83 个模型（17 大模型家族）",
+    modalTitle: (m, f) => `参考库已收录的 ${m} 个模型（${f} 大模型家族）`,
     closeRefBtn: "关闭 ✕",
     thModel: "模型名称",
     thFamily: "所属家族",
@@ -77,6 +77,7 @@ const I18N = {
     emptyTitle: "支持一键在线核验任意大模型 API 接口",
     emptyDesc:
       "在左侧选择服务商预设（或填入自定义中转 Base URL）、输入 API Key 后点击 <b>开始一键指纹识别</b>；也可以无需 API Key，直接点击下方真实采样示例体验：",
+    demoAstra: "体验新发模型：GPT 6.3 Astra",
     demoDeepSeek: "体验真实样本：DeepSeek V4 Pro",
     demoGlm: "体验真实样本：GLM 5.3",
     demoStep: "体验真实样本：Step 5 Preview",
@@ -132,13 +133,13 @@ const I18N = {
   en: {
     pageTitle: "UC-LLM-FP · LLM Numerical Fingerprint & Open-Set API Detector",
     langToggle: "简体中文",
-    loadingBank: "Loading 83-Model Reference Bank…",
+    loadingBank: "Loading Reference Fingerprint Bank…",
     bankReady: (m, f) => `${m} Reference Models · ${f} Families Ready`,
     bankFail: "Failed to load model bank",
     heroTitle: "UC-LLM-FP · LLM Numerical Fingerprint Detector",
-    heroDesc:
-      "Identify the real language model behind any API endpoint by sampling unsemantic <code>[1, 355]</code> integer choices — powered by Autonomic Gaussian Cloud Transformation, Normal Cloud Fogging, and Data-Field Potential open-set verification.",
-    openRefBtn: "Browse 83 Reference Models",
+    heroDesc: (m) =>
+      `Identify the real language model behind any API endpoint by sampling unsemantic <code>[1, 355]</code> integer choices — comparing against ${m} reference models via Gaussian Cloud Transformation, Cloud Fogging, and Data-Field Potential.`,
+    openRefBtn: (m) => `Browse ${m} Reference Models`,
     tabApi: "1-Click Live API",
     tabManual: "Manual Paste (Zero-CORS)",
     lblPresets: "Quick Provider Presets",
@@ -181,7 +182,7 @@ const I18N = {
     phSeq2: "Paste second independent reply...",
     phSeq3: "Paste third independent reply...",
     runManualBtn: "Analyze Pasted Sequences",
-    modalTitle: "83 Enrolled Reference Models (17 Families)",
+    modalTitle: (m, f) => `${m} Enrolled Reference Models (${f} Families)`,
     closeRefBtn: "Close ✕",
     thModel: "Model",
     thFamily: "Family",
@@ -190,6 +191,7 @@ const I18N = {
     emptyTitle: "Ready to Verify Any LLM Endpoint",
     emptyDesc:
       "Select a provider preset on the left, enter your API key, and click <b>Run 1-Click Fingerprint Detection</b> — or try an instant real-sample demo below with zero API calls:",
+    demoAstra: "Try New Release: GPT 6.3 Astra",
     demoDeepSeek: "Try Real Sample: DeepSeek V4 Pro",
     demoGlm: "Try Real Sample: GLM 5.3",
     demoStep: "Try Real Sample: Step 5 Preview",
@@ -231,7 +233,7 @@ const I18N = {
     authWarn: (lag, close) =>
       `<b>Sequence Authenticity Warning:</b> Lag-1 autocorrelation is ${lag} and close-step ratio is ${close}%. Genuine autoregressive LLMs exhibit negative lag-1 autocorrelation; this output may come from external scripts.`,
     openWarn: (pot, risk, th, name) =>
-      `<b>Open-Set Unlisted Model Notice:</b> Data-field potential is low (φ<sub>max</sub> = ${pot}, risk ${risk} ≥ ${th}). The backend is likely an unlisted model or fine-tune; <b>${name}</b> is its closest neighbor in the 83-model bank.`,
+      `<b>Open-Set Unlisted Model Notice:</b> Data-field potential is low (φ<sub>max</sub> = ${pot}, risk ${risk} ≥ ${th}). The backend is likely an unlisted model or fine-tune; <b>${name}</b> is its closest neighbor in the reference bank.`,
     inBankOk: (pot, fam, risk, th) =>
       `<b>In-Bank Data-Field Match:</b> High field potential (φ = ${pot}) within the enrolled <b>${fam}</b> basin (open-set risk ${risk} &lt; ${th}).`,
     mixWarn: (cd, he) =>
@@ -278,7 +280,7 @@ async function init() {
   try {
     const resp = await fetch("./data/model-bank.json");
     MODEL_BANK = await resp.json();
-    els.bankBadge.textContent = t().bankReady(MODEL_BANK.n_models, MODEL_BANK.n_families);
+    applyLanguageUI();
     populateReferenceModal();
   } catch (err) {
     els.bankBadge.textContent = t().bankFail;
@@ -292,15 +294,17 @@ function applyLanguageUI() {
   document.title = L.pageTitle;
   els.langToggleBtn.textContent = L.langToggle;
 
+  const nMod = MODEL_BANK ? MODEL_BANK.n_models : 85;
+  const nFam = MODEL_BANK ? MODEL_BANK.n_families : 17;
   if (MODEL_BANK) {
-    els.bankBadge.textContent = L.bankReady(MODEL_BANK.n_models, MODEL_BANK.n_families);
+    els.bankBadge.textContent = L.bankReady(nMod, nFam);
   } else {
     els.bankBadge.textContent = L.loadingBank;
   }
 
   const textMap = {
     heroTitle: L.heroTitle,
-    openRefBtn: L.openRefBtn,
+    openRefBtn: L.openRefBtn(nMod),
     tabApi: L.tabApi,
     tabManual: L.tabManual,
     lblPresets: L.lblPresets,
@@ -335,7 +339,7 @@ function applyLanguageUI() {
     lblSeq3: L.lblSeq3,
     hintSeq3: L.hintSeq3,
     runManualBtn: L.runManualBtn,
-    modalTitle: L.modalTitle,
+    modalTitle: L.modalTitle(nMod, nFam),
     closeRefBtn: L.closeRefBtn,
     thModel: L.thModel,
     thFamily: L.thFamily,
@@ -348,7 +352,7 @@ function applyLanguageUI() {
     if (node) node.textContent = val;
   }
 
-  $("heroDesc").innerHTML = L.heroDesc;
+  $("heroDesc").innerHTML = L.heroDesc(nMod);
   $("corsHelpNote").innerHTML = L.corsHelpNote;
   els.manualSeq2.placeholder = L.phSeq2;
   els.manualSeq3.placeholder = L.phSeq3;
@@ -371,6 +375,7 @@ function renderEmptyState() {
       <h3>${escapeHtml(L.emptyTitle)}</h3>
       <p style="font-size:0.86rem;max-width:540px;margin:0.35rem auto 0;">${L.emptyDesc}</p>
       <div class="demo-pills">
+        <button type="button" class="btn-ghost" data-demo="gpt_6_3_astra">${escapeHtml(L.demoAstra)}</button>
         <button type="button" class="btn-ghost" data-demo="deepseek_v4_pro">${escapeHtml(L.demoDeepSeek)}</button>
         <button type="button" class="btn-ghost" data-demo="glm_5_3">${escapeHtml(L.demoGlm)}</button>
         <button type="button" class="btn-ghost" data-demo="step_5_preview">${escapeHtml(L.demoStep)}</button>
@@ -489,6 +494,7 @@ async function runDemoSample(key) {
   const meta = { kind: "demo" };
   lastResultCache = { result, meta };
   renderResult(result, meta);
+  scrollToResultsOnMobile();
 }
 
 function runManualDetection() {
@@ -505,6 +511,7 @@ function runManualDetection() {
   const meta = { kind: "manual", k: seqs.length };
   lastResultCache = { result, meta };
   renderResult(result, meta);
+  scrollToResultsOnMobile();
 }
 
 async function runLiveApiDetection() {
@@ -775,12 +782,12 @@ function renderResult(res, meta = {}) {
     .map(
       (c, i) => `
       <div class="rank-row ${i === 0 ? "top-hit" : ""}">
-        <div>#${c.rank} ${escapeHtml(c.name)}</div>
+        <div class="rank-name">#${c.rank} ${escapeHtml(c.name)}</div>
         <div class="rank-bar-bg">
           <div class="rank-bar-fill" style="width:${((c.prob / maxProb) * 100).toFixed(1)}%"></div>
         </div>
         <div style="text-align:right;font-variant-numeric:tabular-nums;">${(c.prob * 100).toFixed(1)}%</div>
-        <div style="text-align:right;color:#64748b;font-size:0.74rem;">φ=${c.potential.toFixed(3)}</div>
+        <div class="rank-phi" style="text-align:right;color:#64748b;font-size:0.74rem;">φ=${c.potential.toFixed(3)}</div>
       </div>`
     )
     .join("");
@@ -801,7 +808,7 @@ function renderResult(res, meta = {}) {
             <div class="verdict-model">${escapeHtml(p.name)}</div>
             <div class="verdict-sub">${L.familySub(escapeHtml(p.family_name), res.nValidQueries, res.totalIntegers)}</div>
           </div>
-          <div style="text-align:right;">
+          <div class="verdict-score">
             <div style="font-size:0.72rem;color:#64748b;font-weight:700;">${escapeHtml(L.closedMatchLbl)}</div>
             <div style="font-size:1.45rem;font-weight:900;color:#2563eb;">${(p.closedSetProb * 100).toFixed(1)}%</div>
           </div>
@@ -867,6 +874,12 @@ function populateReferenceModal() {
       </tr>`;
     })
     .join("");
+}
+
+function scrollToResultsOnMobile() {
+  if (window.innerWidth <= 960 && els.rightColumn) {
+    els.rightColumn.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 
 function escapeHtml(s) {

@@ -12,15 +12,15 @@
     <!-- Header -->
     <header class="hero">
       <div>
-        <div class="hero-badge" id="bankBadge">正在加载 83 模型参考指纹库…</div>
+        <div class="hero-badge" id="bankBadge">正在加载模型参考指纹库…</div>
         <h1 id="heroTitle">UC-LLM-FP · 大语言模型数值指纹核验</h1>
         <p id="heroDesc">
-          通过让模型直接生成无语义的 <code>[1, 355]</code> 整数序列，比对 83 个参考模型的数值偏好分布——融合自适应高斯云变换、正态云雾化与数据场开放集检测，识别 API 背后的真实模型。
+          通过让模型直接生成无语义的 <code>[1, 355]</code> 整数序列，比对 85 个参考模型的数值偏好分布——融合自适应高斯云变换、正态云雾化与数据场开放集检测，识别 API 背后的真实模型。
         </p>
       </div>
       <div class="hero-links">
         <button type="button" class="btn-ghost" id="langToggleBtn">English</button>
-        <button type="button" class="btn-ghost" id="openRefBtn">浏览 83 个参考模型</button>
+        <button type="button" class="btn-ghost" id="openRefBtn">浏览 85 个参考模型</button>
         <a class="btn-ghost" href="https://github.com/WiIIiamWei/uc-llm-fp" target="_blank" rel="noopener">GitHub</a>
       </div>
     </header>
@@ -148,14 +148,14 @@
   </div>
 
   <!-- Reference Models Modal -->
-  <div id="refModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.52);z-index:50;align-items:center;justify-content:center;padding:1.2rem;">
-    <div class="card" style="max-width:860px;width:100%;max-height:82vh;display:flex;flex-direction:column;">
+  <div id="refModal" class="modal-backdrop">
+    <div class="card modal-card">
       <div class="card-title">
-        <span id="modalTitle">参考库已收录的 83 个模型（17 大模型家族）</span>
+        <span id="modalTitle">参考库已收录的 85 个模型（17 大模型家族）</span>
         <button type="button" class="chip" id="closeRefBtn">关闭 ✕</button>
       </div>
-      <div style="overflow-y:auto;border:1px solid var(--border);border-radius:10px;">
-        <table style="width:100%;border-collapse:collapse;font-size:0.79rem;text-align:left;">
+      <div class="modal-table-wrap">
+        <table class="modal-table">
           <thead style="position:sticky;top:0;background:#f1f5f9;">
             <tr>
               <th style="padding:0.55rem 0.7rem;" id="thModel">模型名称</th>
@@ -164,7 +164,7 @@
               <th style="padding:0.55rem 0.7rem;" id="thClouds">高斯云变换偏好中心</th>
             </tr>
           </thead>
-          <tbody id="refTableBody" style="divide-y:1px solid #e2e8f0;"></tbody>
+          <tbody id="refTableBody"></tbody>
         </table>
       </div>
     </div>

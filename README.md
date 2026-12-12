@@ -4,7 +4,7 @@
 
 Live App: **[https://uc.williamwei.top](https://uc.williamwei.top)**
 
-`UC-LLM-FP` is a zero-build, pure static web application that identifies the actual large language model serving behind an API endpoint. Instead of asking semantic questions (which can be trivially spoofed via system prompts), it prompts the model to directly produce unsemantic sequences of integers in `[1, 355]` and evaluates the resulting distribution against an **83-model reference bank** across **17 model families**.
+`UC-LLM-FP` is a zero-build, mobile-responsive static web application (Bilingual Chinese/English) that identifies the actual large language model serving behind an API endpoint. Instead of asking semantic questions (which can be trivially spoofed via system prompts), it prompts the model to directly produce unsemantic sequences of integers in `[1, 355]` and evaluates the resulting distribution against an **85-model reference bank** (including `GPT 6.1 Sol` and newly released `GPT 6.3 Astra`) across **17 model families**.
 
 ---
 
@@ -71,7 +71,7 @@ uc-llm-fp/
 │   ├── api-client.js             # 4-protocol client + Auto CORS fallback
 │   └── detector.js               # Cloud + Data-Field fingerprint engine
 ├── data/
-│   ├── model-bank.json           # 83-model reference parameters & A-GCT clouds
+│   ├── model-bank.json           # 85-model reference parameters & A-GCT clouds
 │   └── demo-samples.json         # Real sampled sequences for instant offline demo
 ├── worker/
 │   └── cors-proxy-worker.js      # Deployable Cloudflare Worker CORS relay
