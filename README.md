@@ -71,7 +71,8 @@ uc-llm-fp/
 │   ├── api-client.js             # 4-protocol client + Auto CORS fallback
 │   └── detector.js               # Cloud + Data-Field fingerprint engine
 ├── data/
-│   └── model-bank.json           # 85-model reference parameters & A-GCT clouds
+│   ├── model-bank.json           # 85-model reference parameters & A-GCT clouds
+│   └── demo-samples.json         # Sampled sequences for GPT 6.3 Astra & DeepSeek Flash
 ├── worker/
 │   └── cors-proxy-worker.js      # Deployable Cloudflare Worker CORS relay
 └── local-proxy/
