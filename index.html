@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UC-LLM-FP · LLM Numerical Fingerprint &amp; Open-Set API Detector</title>
-  <meta name="description" content="Pure client-side LLM model fingerprint detector using Gaussian Cloud Transformation and Data-Field Potential. Supports OpenAI Chat, Responses, Anthropic, and Google Gemini APIs." />
+  <title>UC-LLM-FP · 大语言模型数值分布指纹与 API 身份核验</title>
+  <meta name="description" content="纯前端大语言模型数值分布指纹检测工具，融合自适应高斯云变换与数据场开放集核验，支持 OpenAI Chat、Responses、Anthropic 与 Google Gemini 协议。" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
@@ -12,14 +12,15 @@
     <!-- Header -->
     <header class="hero">
       <div>
-        <div class="hero-badge" id="bankBadge">Loading 83-Model Reference Bank…</div>
-        <h1>UC-LLM-FP · LLM Numerical Fingerprint Detector</h1>
-        <p>
-          Identify the real language model behind any API endpoint by sampling unsemantic <code>[1, 355]</code> integer choices — powered by Gaussian Cloud Transformation, Normal Cloud Fogging, and Data-Field Potential open-set verification.
+        <div class="hero-badge" id="bankBadge">正在加载 83 模型参考指纹库…</div>
+        <h1 id="heroTitle">UC-LLM-FP · 大语言模型数值指纹核验</h1>
+        <p id="heroDesc">
+          通过让模型直接生成无语义的 <code>[1, 355]</code> 整数序列，比对 83 个参考模型的数值偏好分布——融合自适应高斯云变换、正态云雾化与数据场开放集检测，识别 API 背后的真实模型。
         </p>
       </div>
       <div class="hero-links">
-        <button type="button" class="btn-ghost" id="openRefBtn">Browse 83 Reference Models</button>
+        <button type="button" class="btn-ghost" id="langToggleBtn">English</button>
+        <button type="button" class="btn-ghost" id="openRefBtn">浏览 83 个参考模型</button>
         <a class="btn-ghost" href="https://github.com/WiIIiamWei/uc-llm-fp" target="_blank" rel="noopener">GitHub</a>
       </div>
     </header>
@@ -29,86 +30,86 @@
       <!-- Left Configuration Panel -->
       <section class="card">
         <div class="mode-tabs">
-          <button type="button" class="mode-tab active" id="tabApi">1-Click Live API</button>
-          <button type="button" class="mode-tab" id="tabManual">Manual Paste (Zero-CORS)</button>
+          <button type="button" class="mode-tab active" id="tabApi">一键请求 API 检测</button>
+          <button type="button" class="mode-tab" id="tabManual">手动粘贴序列（免跨域）</button>
         </div>
 
         <!-- Pane 1: Live API Request -->
         <div id="apiPane">
           <div class="field">
-            <label>Quick Provider Presets <span class="hint">Click to prefill Base URL &amp; protocol</span></label>
+            <label><span id="lblPresets">快捷接口预设</span> <span class="hint" id="hintPresets">点击自动填入 Base URL 与协议</span></label>
             <div class="preset-chips" id="presetChips"></div>
           </div>
 
           <div id="corsHintBanner" class="cors-banner cors-native"></div>
 
           <div class="field">
-            <label for="protocolSelect">API Protocol</label>
+            <label for="protocolSelect" id="lblProtocol">接口协议</label>
             <select id="protocolSelect">
-              <option value="openai_chat">OpenAI Chat Completions (POST /chat/completions)</option>
-              <option value="openai_responses">OpenAI Responses API (POST /responses)</option>
-              <option value="anthropic">Anthropic Messages (POST /v1/messages)</option>
-              <option value="google">Google Gemini (POST /models/{m}:generateContent)</option>
+              <option value="openai_chat" id="optProtoChat">OpenAI Chat Completions (POST /chat/completions)</option>
+              <option value="openai_responses" id="optProtoResp">OpenAI Responses API (POST /responses)</option>
+              <option value="anthropic" id="optProtoAnth">Anthropic Messages (POST /v1/messages)</option>
+              <option value="google" id="optProtoGoog">Google Gemini (POST /models/{m}:generateContent)</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="baseUrlInput">Base URL <span class="hint">Preset or any custom relay URL</span></label>
+            <label for="baseUrlInput"><span id="lblBaseUrl">接口地址 (Base URL)</span> <span class="hint" id="hintBaseUrl">支持官方或任意第三方中转地址</span></label>
             <input type="url" id="baseUrlInput" placeholder="https://api.deepseek.com/v1" autocomplete="off" />
           </div>
 
           <div class="field">
-            <label for="apiKeyInput">API Key <span class="hint">Stays in browser memory only</span></label>
+            <label for="apiKeyInput"><span id="lblApiKey">API Key</span> <span class="hint" id="hintApiKey">仅保存在当前浏览器内存中</span></label>
             <input type="password" id="apiKeyInput" placeholder="sk-..." autocomplete="off" />
           </div>
 
           <div class="field">
-            <label for="modelInput">Model Name (sent in request)</label>
+            <label for="modelInput" id="lblModel">请求模型名称 (Model ID)</label>
             <input type="text" id="modelInput" placeholder="deepseek-chat" autocomplete="off" />
           </div>
 
           <div class="row-2">
             <div class="field">
-              <label for="roundsSelect">Challenge Rounds</label>
+              <label for="roundsSelect" id="lblRounds">测试轮数</label>
               <select id="roundsSelect">
-                <option value="3" selected>3 Rounds (Recommended)</option>
-                <option value="1">1 Round (Fast Preview)</option>
-                <option value="5">5 Rounds (High Precision)</option>
+                <option value="3" selected id="optR3">3 轮（推荐）</option>
+                <option value="1" id="optR1">1 轮（快速预览）</option>
+                <option value="5" id="optR5">5 轮（高精度）</option>
               </select>
             </div>
             <div class="field">
-              <label for="tempInput">Temperature</label>
+              <label for="tempInput" id="lblTemp">采样温度 (Temp)</label>
               <input type="number" id="tempInput" value="1.0" min="0.1" max="1.5" step="0.1" />
             </div>
           </div>
 
           <!-- CORS & Connection Settings -->
           <details class="cors-box" id="corsDetails">
-            <summary>CORS &amp; Proxy Relay Settings (Optional)</summary>
+            <summary id="sumCors">跨域 (CORS) 与代理设置（可选）</summary>
             <div style="margin-top:0.65rem;">
               <div class="field">
-                <label for="corsModeSelect">Connection Mode</label>
+                <label for="corsModeSelect" id="lblCorsMode">连接方式</label>
                 <select id="corsModeSelect">
-                  <option value="auto" selected>Auto (Direct first → Proxy fallback on CORS error)</option>
-                  <option value="direct">Direct Browser Fetch Only</option>
-                  <option value="proxy">Always Route via CORS Proxy URL</option>
+                  <option value="auto" selected id="optCorsAuto">自动（优先直连，遇 CORS 拦截自动走代理）</option>
+                  <option value="direct" id="optCorsDirect">仅浏览器直接请求</option>
+                  <option value="proxy" id="optCorsProxy">始终通过下方 CORS 代理转发</option>
                 </select>
               </div>
               <div class="field" style="margin-bottom:0.35rem;">
-                <label for="proxyUrlInput">Stateless CORS Proxy URL <span class="hint">Worker or local relay</span></label>
-                <input type="url" id="proxyUrlInput" placeholder="https://your-cors-relay.workers.dev  or  http://127.0.0.1:8787" />
+                <label for="proxyUrlInput"><span id="lblProxyUrl">无状态 CORS 代理地址</span> <span class="hint" id="hintProxyUrl">Cloudflare Worker 或本地转发</span></label>
+                <input type="url" id="proxyUrlInput" placeholder="https://your-cors-relay.workers.dev  或  http://127.0.0.1:8787" />
               </div>
-              <div style="font-size:0.71rem;color:#64748b;line-height:1.4;">
-                DeepSeek, Kimi, DashScope (Qwen), StepFun, OpenRouter, Anthropic (via direct browser header), and Google Gemini work directly from browsers. For relays that omit <code>Access-Control-Allow-Origin</code>, deploy <code>worker/cors-proxy-worker.js</code> on Cloudflare Workers or run <code>node local-proxy/cors-proxy.mjs</code>.
+              <div id="corsHelpNote" style="font-size:0.71rem;color:#64748b;line-height:1.45;">
+                DeepSeek、Kimi、百炼 Qwen、阶跃星辰、OpenRouter、Anthropic 与 Google Gemini 均可浏览器直连。若第三方中转站未配置 <code>Access-Control-Allow-Origin</code>，可部署仓库内的 <code>worker/cors-proxy-worker.js</code> 或本地运行 <code>node local-proxy/cors-proxy.mjs</code>。
               </div>
             </div>
           </details>
 
-          <button type="button" class="btn-primary" id="runApiBtn">Run 1-Click Fingerprint Detection</button>
-          <button type="button" class="btn-danger" id="stopApiBtn" style="display:none;">Stop Sampling</button>
+          <button type="button" class="btn-primary" id="runApiBtn">开始一键指纹识别</button>
+          <button type="button" class="btn-danger" id="stopApiBtn" style="display:none;">停止采样</button>
 
-          <div class="privacy-note">
-            100% static client-side app. Your API key is never stored or sent anywhere except your target endpoint (or your own configured CORS relay).
+          <div class="privacy-note" id="privacyNote">
+            纯静态本地网页应用。您的 API Key 不会被存储或上传，仅直接发送至所填目标接口（或您自己配置的代理地址）。
           </div>
         </div>
 
@@ -116,45 +117,33 @@
         <div id="manualPane" style="display:none;">
           <div class="field">
             <label>
-              <span>Standard Challenge Prompt</span>
-              <button type="button" class="chip" id="copyPromptBtn">Copy Challenge Prompt</button>
+              <span id="lblStdPrompt">标准测试提示词</span>
+              <button type="button" class="chip" id="copyPromptBtn">复制提示词</button>
             </label>
             <textarea id="promptPreview" rows="3" readonly style="font-size:0.74rem;background:#f8fafc;color:#475569;"></textarea>
           </div>
 
           <div class="field">
-            <label for="manualSeq1">Round 1 Reply <span class="hint">Paste ≥ 60 integers in [1, 355]</span></label>
+            <label for="manualSeq1"><span id="lblSeq1">第 1 轮模型回复</span> <span class="hint" id="hintSeq1">粘贴不少于 60 个 1–355 整数</span></label>
             <textarea id="manualSeq1" rows="3" placeholder="217, 44, 301, 158, 88, 276, 118, 199, ..."></textarea>
           </div>
 
           <div class="field">
-            <label for="manualSeq2">Round 2 Reply <span class="hint">Optional, improves accuracy</span></label>
-            <textarea id="manualSeq2" rows="2" placeholder="Paste second independent reply..."></textarea>
+            <label for="manualSeq2"><span id="lblSeq2">第 2 轮模型回复</span> <span class="hint" id="hintSeq2">可选，提升识别准确率</span></label>
+            <textarea id="manualSeq2" rows="2" placeholder="粘贴新建独立对话的第 2 轮整数回复..."></textarea>
           </div>
 
           <div class="field">
-            <label for="manualSeq3">Round 3 Reply <span class="hint">Optional, enables fogging check</span></label>
-            <textarea id="manualSeq3" rows="2" placeholder="Paste third independent reply..."></textarea>
+            <label for="manualSeq3"><span id="lblSeq3">第 3 轮模型回复</span> <span class="hint" id="hintSeq3">可选，开启跨轮混用雾化检测</span></label>
+            <textarea id="manualSeq3" rows="2" placeholder="粘贴新建独立对话的第 3 轮整数回复..."></textarea>
           </div>
 
-          <button type="button" class="btn-primary" id="runManualBtn">Analyze Pasted Sequences</button>
+          <button type="button" class="btn-primary" id="runManualBtn">解析并识别粘贴的序列</button>
         </div>
       </section>
 
       <!-- Right Results Panel -->
-      <section id="rightColumn">
-        <div class="card empty-placeholder">
-          <h3>Ready to Verify Any LLM Endpoint</h3>
-          <p style="font-size:0.86rem;max-width:520px;margin:0.35rem auto 0;">
-            Select a provider preset on the left, enter your API key, and click <b>Run 1-Click Fingerprint Detection</b> — or try an instant real-sample demo below with zero API calls:
-          </p>
-          <div class="demo-pills">
-            <button type="button" class="btn-ghost" data-demo="deepseek_v4_pro">Try Real Sample: DeepSeek V4 Pro</button>
-            <button type="button" class="btn-ghost" data-demo="glm_5_3">Try Real Sample: GLM 5.3</button>
-            <button type="button" class="btn-ghost" data-demo="step_5_preview">Try Real Sample: Step 5 Preview</button>
-          </div>
-        </div>
-      </section>
+      <section id="rightColumn"></section>
     </main>
   </div>
 
@@ -162,17 +151,17 @@
   <div id="refModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.52);z-index:50;align-items:center;justify-content:center;padding:1.2rem;">
     <div class="card" style="max-width:860px;width:100%;max-height:82vh;display:flex;flex-direction:column;">
       <div class="card-title">
-        <span>83 Enrolled Reference Models (17 Families)</span>
-        <button type="button" class="chip" id="closeRefBtn">Close ✕</button>
+        <span id="modalTitle">参考库已收录的 83 个模型（17 大模型家族）</span>
+        <button type="button" class="chip" id="closeRefBtn">关闭 ✕</button>
       </div>
       <div style="overflow-y:auto;border:1px solid var(--border);border-radius:10px;">
         <table style="width:100%;border-collapse:collapse;font-size:0.79rem;text-align:left;">
           <thead style="position:sticky;top:0;background:#f1f5f9;">
             <tr>
-              <th style="padding:0.55rem 0.7rem;">Model</th>
-              <th style="padding:0.55rem 0.7rem;">Family</th>
-              <th style="padding:0.55rem 0.7rem;">Top Preferred Integers</th>
-              <th style="padding:0.55rem 0.7rem;">A-GCT Cloud Centers</th>
+              <th style="padding:0.55rem 0.7rem;" id="thModel">模型名称</th>
+              <th style="padding:0.55rem 0.7rem;" id="thFamily">所属家族</th>
+              <th style="padding:0.55rem 0.7rem;" id="thFav">高频偏好整数</th>
+              <th style="padding:0.55rem 0.7rem;" id="thClouds">高斯云变换偏好中心</th>
             </tr>
           </thead>
           <tbody id="refTableBody" style="divide-y:1px solid #e2e8f0;"></tbody>
