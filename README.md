@@ -4,7 +4,7 @@
 
 Live App: **[https://uc.williamwei.top](https://uc.williamwei.top)**
 
-`UC-LLM-FP` is a zero-build, mobile-responsive static web application (Bilingual Chinese/English) that identifies the actual large language model serving behind an API endpoint. Instead of asking semantic questions (which can be trivially spoofed via system prompts), it prompts the model to directly produce unsemantic sequences of integers in `[1, 355]` and evaluates the resulting distribution against an **85-model reference bank** (including `GPT 6.1 Sol` and newly released `GPT 6.3 Astra`) across **17 model families**.
+`UC-LLM-FP` is a zero-build, mobile-responsive static web application (Bilingual Chinese/English) that identifies the actual large language model serving behind an API endpoint. Instead of asking semantic questions (which can be trivially spoofed via system prompts), it prompts the model to directly produce unsemantic sequences of integers in `[1, 355]` and evaluates the resulting distribution against an **85-model reference bank** across **17 model families**.
 
 ---
 

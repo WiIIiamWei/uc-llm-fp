@@ -77,7 +77,7 @@ const I18N = {
     emptyTitle: "支持一键在线核验任意大模型 API 接口",
     emptyDesc:
       "在左侧选择服务商预设（或填入自定义中转 Base URL）、输入 API Key 后点击 <b>开始一键指纹识别</b>；也可以无需 API Key，直接点击下方真实采样示例体验：",
-    demoAstra: "体验新发模型：GPT 6.3 Astra",
+    demoAstra: "体验真实样本：GPT 6.3 Astra",
     demoDeepSeek: "体验真实样本：DeepSeek V4 Pro",
     demoGlm: "体验真实样本：GLM 5.3",
     demoStep: "体验真实样本：Step 5 Preview",
@@ -191,7 +191,7 @@ const I18N = {
     emptyTitle: "Ready to Verify Any LLM Endpoint",
     emptyDesc:
       "Select a provider preset on the left, enter your API key, and click <b>Run 1-Click Fingerprint Detection</b> — or try an instant real-sample demo below with zero API calls:",
-    demoAstra: "Try New Release: GPT 6.3 Astra",
+    demoAstra: "Try Real Sample: GPT 6.3 Astra",
     demoDeepSeek: "Try Real Sample: DeepSeek V4 Pro",
     demoGlm: "Try Real Sample: GLM 5.3",
     demoStep: "Try Real Sample: Step 5 Preview",
