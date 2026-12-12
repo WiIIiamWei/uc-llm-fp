@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UC-LLM-FP · LLM Numerical Fingerprint &amp; Open-Set API Detector</title>
+  <meta name="description" content="Pure client-side LLM model fingerprint detector using Gaussian Cloud Transformation and Data-Field Potential. Supports OpenAI Chat, Responses, Anthropic, and Google Gemini APIs." />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="hero">
+      <div>
+        <div class="hero-badge" id="bankBadge">Loading 83-Model Reference Bank…</div>
+        <h1>UC-LLM-FP · LLM Numerical Fingerprint Detector</h1>
+        <p>
+          Identify the real language model behind any API endpoint by sampling unsemantic <code>[1, 355]</code> integer choices — powered by Gaussian Cloud Transformation, Normal Cloud Fogging, and Data-Field Potential open-set verification.
+        </p>
+      </div>
+      <div class="hero-links">
+        <button type="button" class="btn-ghost" id="openRefBtn">Browse 83 Reference Models</button>
+        <a class="btn-ghost" href="https://github.com/WiIIiamWei/uc-llm-fp" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Configuration Panel -->
+      <section class="card">
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" id="tabApi">1-Click Live API</button>
+          <button type="button" class="mode-tab" id="tabManual">Manual Paste (Zero-CORS)</button>
+        </div>
+
+        <!-- Pane 1: Live API Request -->
+        <div id="apiPane">
+          <div class="field">
+            <label>Quick Provider Presets <span class="hint">Click to prefill Base URL &amp; protocol</span></label>
+            <div class="preset-chips" id="presetChips"></div>
+          </div>
+
+          <div id="corsHintBanner" class="cors-banner cors-native"></div>
+
+          <div class="field">
+            <label for="protocolSelect">API Protocol</label>
+            <select id="protocolSelect">
+              <option value="openai_chat">OpenAI Chat Completions (POST /chat/completions)</option>
+              <option value="openai_responses">OpenAI Responses API (POST /responses)</option>
+              <option value="anthropic">Anthropic Messages (POST /v1/messages)</option>
+              <option value="google">Google Gemini (POST /models/{m}:generateContent)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="baseUrlInput">Base URL <span class="hint">Preset or any custom relay URL</span></label>
+            <input type="url" id="baseUrlInput" placeholder="https://api.deepseek.com/v1" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="apiKeyInput">API Key <span class="hint">Stays in browser memory only</span></label>
+            <input type="password" id="apiKeyInput" placeholder="sk-..." autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="modelInput">Model Name (sent in request)</label>
+            <input type="text" id="modelInput" placeholder="deepseek-chat" autocomplete="off" />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="roundsSelect">Challenge Rounds</label>
+              <select id="roundsSelect">
+                <option value="3" selected>3 Rounds (Recommended)</option>
+                <option value="1">1 Round (Fast Preview)</option>
+                <option value="5">5 Rounds (High Precision)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tempInput">Temperature</label>
+              <input type="number" id="tempInput" value="1.0" min="0.1" max="1.5" step="0.1" />
+            </div>
+          </div>
+
+          <!-- CORS & Connection Settings -->
+          <details class="cors-box" id="corsDetails">
+            <summary>CORS &amp; Proxy Relay Settings (Optional)</summary>
+            <div style="margin-top:0.65rem;">
+              <div class="field">
+                <label for="corsModeSelect">Connection Mode</label>
+                <select id="corsModeSelect">
+                  <option value="auto" selected>Auto (Direct first → Proxy fallback on CORS error)</option>
+                  <option value="direct">Direct Browser Fetch Only</option>
+                  <option value="proxy">Always Route via CORS Proxy URL</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0.35rem;">
+                <label for="proxyUrlInput">Stateless CORS Proxy URL <span class="hint">Worker or local relay</span></label>
+                <input type="url" id="proxyUrlInput" placeholder="https://your-cors-relay.workers.dev  or  http://127.0.0.1:8787" />
+              </div>
+              <div style="font-size:0.71rem;color:#64748b;line-height:1.4;">
+                DeepSeek, Kimi, DashScope (Qwen), StepFun, OpenRouter, Anthropic (via direct browser header), and Google Gemini work directly from browsers. For relays that omit <code>Access-Control-Allow-Origin</code>, deploy <code>worker/cors-proxy-worker.js</code> on Cloudflare Workers or run <code>node local-proxy/cors-proxy.mjs</code>.
+              </div>
+            </div>
+          </details>
+
+          <button type="button" class="btn-primary" id="runApiBtn">Run 1-Click Fingerprint Detection</button>
+          <button type="button" class="btn-danger" id="stopApiBtn" style="display:none;">Stop Sampling</button>
+
+          <div class="privacy-note">
+            100% static client-side app. Your API key is never stored or sent anywhere except your target endpoint (or your own configured CORS relay).
+          </div>
+        </div>
+
+        <!-- Pane 2: Manual Paste (Zero-CORS) -->
+        <div id="manualPane" style="display:none;">
+          <div class="field">
+            <label>
+              <span>Standard Challenge Prompt</span>
+              <button type="button" class="chip" id="copyPromptBtn">Copy Challenge Prompt</button>
+            </label>
+            <textarea id="promptPreview" rows="3" readonly style="font-size:0.74rem;background:#f8fafc;color:#475569;"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="manualSeq1">Round 1 Reply <span class="hint">Paste ≥ 60 integers in [1, 355]</span></label>
+            <textarea id="manualSeq1" rows="3" placeholder="217, 44, 301, 158, 88, 276, 118, 199, ..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="manualSeq2">Round 2 Reply <span class="hint">Optional, improves accuracy</span></label>
+            <textarea id="manualSeq2" rows="2" placeholder="Paste second independent reply..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="manualSeq3">Round 3 Reply <span class="hint">Optional, enables fogging check</span></label>
+            <textarea id="manualSeq3" rows="2" placeholder="Paste third independent reply..."></textarea>
+          </div>
+
+          <button type="button" class="btn-primary" id="runManualBtn">Analyze Pasted Sequences</button>
+        </div>
+      </section>
+
+      <!-- Right Results Panel -->
+      <section id="rightColumn">
+        <div class="card empty-placeholder">
+          <h3>Ready to Verify Any LLM Endpoint</h3>
+          <p style="font-size:0.86rem;max-width:520px;margin:0.35rem auto 0;">
+            Select a provider preset on the left, enter your API key, and click <b>Run 1-Click Fingerprint Detection</b> — or try an instant real-sample demo below with zero API calls:
+          </p>
+          <div class="demo-pills">
+            <button type="button" class="btn-ghost" data-demo="deepseek_v4_pro">Try Real Sample: DeepSeek V4 Pro</button>
+            <button type="button" class="btn-ghost" data-demo="glm_5_3">Try Real Sample: GLM 5.3</button>
+            <button type="button" class="btn-ghost" data-demo="step_5_preview">Try Real Sample: Step 5 Preview</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Reference Models Modal -->
+  <div id="refModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.52);z-index:50;align-items:center;justify-content:center;padding:1.2rem;">
+    <div class="card" style="max-width:860px;width:100%;max-height:82vh;display:flex;flex-direction:column;">
+      <div class="card-title">
+        <span>83 Enrolled Reference Models (17 Families)</span>
+        <button type="button" class="chip" id="closeRefBtn">Close ✕</button>
+      </div>
+      <div style="overflow-y:auto;border:1px solid var(--border);border-radius:10px;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.79rem;text-align:left;">
+          <thead style="position:sticky;top:0;background:#f1f5f9;">
+            <tr>
+              <th style="padding:0.55rem 0.7rem;">Model</th>
+              <th style="padding:0.55rem 0.7rem;">Family</th>
+              <th style="padding:0.55rem 0.7rem;">Top Preferred Integers</th>
+              <th style="padding:0.55rem 0.7rem;">A-GCT Cloud Centers</th>
+            </tr>
+          </thead>
+          <tbody id="refTableBody" style="divide-y:1px solid #e2e8f0;"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
