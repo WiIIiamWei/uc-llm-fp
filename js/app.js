@@ -84,7 +84,7 @@ const I18N = {
     errNoBaseTitle: "缺少接口地址 (Base URL)",
     errNoBaseMsg: "请选择一个快捷预设，或手动填入自定义 Base URL。",
     errNoModelTitle: "缺少模型名称 (Model ID)",
-    errNoModelMsg: "请填写请求所用的模型标识（例如 deepseek-v4.1-flash、glm-5.4、gpt-6.3-astra）。",
+    errNoModelMsg: "请填写请求所用的模型标识（例如 deepseek-flash、glm-5.4、gpt-6.3-astra）。",
     errNoValidSeqTitle: "未能采集到有效整数序列",
     errNoValidSeqMsg: "接口已响应，但提取到的 1–355 有效整数不足 60 个。请检查模型输出长度限制或尝试非长思考模型。",
     errCancelledTitle: "已取消",
@@ -196,7 +196,7 @@ const I18N = {
     errNoBaseTitle: "Missing Base URL",
     errNoBaseMsg: "Please select a provider preset or enter a custom Base URL.",
     errNoModelTitle: "Missing Model ID",
-    errNoModelMsg: "Please enter the model identifier expected by the API endpoint (e.g., deepseek-v4.1-flash, glm-5.4, gpt-6.3-astra).",
+    errNoModelMsg: "Please enter the model identifier expected by the API endpoint (e.g., deepseek-flash, glm-5.4, gpt-6.3-astra).",
     errNoValidSeqTitle: "No Valid Sequences Collected",
     errNoValidSeqMsg: "The API responded, but fewer than 60 valid integers in [1, 355] were parsed. Check max_tokens or use a non-thinking model.",
     errCancelledTitle: "Cancelled",
@@ -290,7 +290,7 @@ function applyLanguageUI() {
   document.title = L.pageTitle;
   els.langToggleBtn.textContent = L.langToggle;
 
-  const nMod = MODEL_BANK ? MODEL_BANK.n_models : 85;
+  const nMod = MODEL_BANK ? MODEL_BANK.n_models : 86;
   const nFam = MODEL_BANK ? MODEL_BANK.n_families : 17;
   if (MODEL_BANK) {
     els.bankBadge.textContent = L.bankReady(nMod, nFam);

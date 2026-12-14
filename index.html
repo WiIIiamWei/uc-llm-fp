@@ -15,12 +15,12 @@
         <div class="hero-badge" id="bankBadge">正在加载模型参考指纹库…</div>
         <h1 id="heroTitle">UC-LLM-FP · 大语言模型数值指纹核验</h1>
         <p id="heroDesc">
-          通过让模型直接生成无语义的 <code>[1, 355]</code> 整数序列，比对 85 个参考模型的数值偏好分布——融合自适应高斯云变换、正态云雾化与数据场开放集检测，识别 API 背后的真实模型。
+          通过让模型直接生成无语义的 <code>[1, 355]</code> 整数序列，比对 86 个参考模型的数值偏好分布——融合自适应高斯云变换、正态云雾化与数据场开放集检测，识别 API 背后的真实模型。
         </p>
       </div>
       <div class="hero-links">
         <button type="button" class="btn-ghost" id="langToggleBtn">English</button>
-        <button type="button" class="btn-ghost" id="openRefBtn">浏览 85 个参考模型</button>
+        <button type="button" class="btn-ghost" id="openRefBtn">浏览 86 个参考模型</button>
         <a class="btn-ghost" href="https://github.com/WiIIiamWei/uc-llm-fp" target="_blank" rel="noopener">GitHub</a>
       </div>
     </header>
@@ -65,7 +65,7 @@
 
           <div class="field">
             <label for="modelInput" id="lblModel">请求模型名称 (Model ID)</label>
-            <input type="text" id="modelInput" placeholder="deepseek-v4.1-flash" autocomplete="off" />
+            <input type="text" id="modelInput" placeholder="deepseek-flash" autocomplete="off" />
           </div>
 
           <div class="row-2">
@@ -151,7 +151,7 @@
   <div id="refModal" class="modal-backdrop">
     <div class="card modal-card">
       <div class="card-title">
-        <span id="modalTitle">参考库已收录的 85 个模型（17 大模型家族）</span>
+        <span id="modalTitle">参考库已收录的 86 个模型（17 大模型家族）</span>
         <button type="button" class="chip" id="closeRefBtn">关闭 ✕</button>
       </div>
       <div class="modal-table-wrap">

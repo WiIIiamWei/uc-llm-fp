@@ -4,7 +4,7 @@
 
 Live App: **[https://uc.williamwei.top](https://uc.williamwei.top)**
 
-`UC-LLM-FP` is a zero-build, mobile-responsive static web application (Bilingual Chinese/English) that identifies the actual large language model serving behind an API endpoint. Instead of asking semantic questions (which can be trivially spoofed via system prompts), it prompts the model to directly produce unsemantic sequences of integers in `[1, 355]` and evaluates the resulting distribution against an **85-model reference bank** across **17 model families**.
+`UC-LLM-FP` is a zero-build, mobile-responsive static web application (Bilingual Chinese/English) that identifies the actual large language model serving behind an API endpoint. Instead of asking semantic questions (which can be trivially spoofed via system prompts), it prompts the model to directly produce unsemantic sequences of integers in `[1, 355]` and evaluates the resulting distribution against an **86-model reference bank** across **17 model families**.
 
 ---
 
@@ -19,7 +19,7 @@ Live App: **[https://uc.williamwei.top](https://uc.williamwei.top)**
 - **Built-In Provider Presets + Custom Base URL**: One-click presets for **DeepSeek**, **Moonshot Kimi**, **Zhipu GLM (BigModel)**, **Alibaba Qwen (DashScope)**, **StepFun**, **OpenRouter**, **OpenAI**, **Anthropic**, **Google Gemini**, or any custom OpenAI/Anthropic-compatible relay URL.
 - **Uncertainty-AI Modeling**:
   - **Autonomic Gaussian Cloud Transformation (A-GCT)**: Decomposes multi-peaked integer histograms into interpretable qualitative preference clouds `(Ex, En, He, CD)`.
-  - **Data-Field Potential Open-Set Verification**: Uses potential-entropy-optimized Gaussian field potential ($\sigma^* = 0.5124$) to flag unlisted fine-tunes or unknown models instead of blindly forcing a 100% closed-set Softmax guess.
+  - **Data-Field Potential Open-Set Verification**: Uses potential-entropy-optimized Gaussian field potential ($\sigma^* = 0.5341$) to flag unlisted fine-tunes or unknown models instead of blindly forcing a 100% closed-set Softmax guess.
   - **Cross-Round Cloud Fogging Check**: Monitors hyper-entropy ($He \ge En/3$) across rounds to detect mixed-model routing.
   - **Sequence Authenticity Screening**: Checks lag-1 autocorrelation and close-step ratios to catch external Python/RNG script outputs.
 
@@ -71,7 +71,7 @@ uc-llm-fp/
 │   ├── api-client.js             # 4-protocol client + Auto CORS fallback
 │   └── detector.js               # Cloud + Data-Field fingerprint engine
 ├── data/
-│   ├── model-bank.json           # 85-model reference parameters & A-GCT clouds
+│   ├── model-bank.json           # 86-model reference parameters & A-GCT clouds
 │   └── demo-samples.json         # Sampled sequences for GPT 6.3 Astra & DeepSeek Flash
 ├── worker/
 │   └── cors-proxy-worker.js      # Deployable Cloudflare Worker CORS relay

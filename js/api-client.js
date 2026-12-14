@@ -25,7 +25,7 @@ export const PRESET_PROVIDERS = [
     labelZh: "DeepSeek 官方",
     baseUrl: "https://api.deepseek.com/v1",
     protocol: "openai_chat",
-    defaultModel: "deepseek-v4.1-flash",
+    defaultModel: "deepseek-flash",
     corsStatus: "native",
     corsNote: "Supports direct browser CORS natively.",
     corsNoteZh: "官方接口原生支持浏览器直接跨域请求，无需配置代理。",
@@ -194,7 +194,7 @@ export function buildProtocolRequest({ protocol, baseUrl, apiKey, model, prompt,
       model: cleanModel,
       messages: [{ role: "user", content: prompt }],
       temperature,
-      max_tokens: 2400,
+      max_tokens: 8192,
       stream,
     };
     return { url, method: "POST", headers, body };
@@ -208,7 +208,7 @@ export function buildProtocolRequest({ protocol, baseUrl, apiKey, model, prompt,
       model: cleanModel,
       input: prompt,
       temperature,
-      max_output_tokens: 2400,
+      max_output_tokens: 8192,
       stream,
     };
     return { url, method: "POST", headers, body };
@@ -227,7 +227,7 @@ export function buildProtocolRequest({ protocol, baseUrl, apiKey, model, prompt,
     if (cleanKey) headers["x-api-key"] = cleanKey;
     const body = {
       model: cleanModel,
-      max_tokens: 2400,
+      max_tokens: 8192,
       temperature: Math.min(1.0, temperature),
       messages: [{ role: "user", content: prompt }],
       stream,
@@ -248,7 +248,7 @@ export function buildProtocolRequest({ protocol, baseUrl, apiKey, model, prompt,
       contents: [{ role: "user", parts: [{ text: prompt }] }],
       generationConfig: {
         temperature,
-        maxOutputTokens: 2400,
+        maxOutputTokens: 8192,
       },
     };
     return { url, method: "POST", headers, body };
